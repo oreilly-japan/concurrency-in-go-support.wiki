@@ -173,6 +173,43 @@
 
 余計な「なぜ」が入っていました。
 
+### p.74 3.3 サンプルコードの出力結果
+**誤**
+```
+Sending: 0
+Sending: 1
+Sending: 2
+Sending: 3
+Producer Done.
+Received 0.
+Received 1.
+Received 2.
+Received 3.
+```
+
+**正**
+```
+Sending: 0
+Sending: 1
+Sending: 2
+Sending: 3
+Sending: 4
+Producer Done.
+Received 0.
+Received 1.
+Received 2.
+Received 3.
+Received 4.
+```
+
+**補足**
+原著ママであり、原著errata未登録です。
+`GOOS=Linux GOARCH=amd64` にて、CPUコア数が1と8の状況で正の場合と同様の結果となりました。またソースコードを見ても結果が決定的なコードなので、誤りであると判断しました。
+
+c.f.
+* https://github.com/ymotongpoo/concurrency-in-go-src/blob/autotest/result-n1-standard-8-go1.11.1/fig-using-buffered-chans.go.txt
+* https://github.com/ymotongpoo/concurrency-in-go-src/blob/autotest/result-n1-standard-1/fig-using-buffered-chans.go.txt
+
 ### p.80 3.4 2段落目
 **誤**
 
